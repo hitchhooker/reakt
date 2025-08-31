@@ -1,0 +1,221 @@
+// components/blog-page.tsx
+import React from "react";
+import { getTagColor } from "../lib/tag-colors";
+import Header from "./header";
+
+const BlogPage = () => {
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default BlogPage;
+
+// components/blog-post-page.tsx
+import React from "react";
+import { getTagColor } from "../lib/tag-colors";
+import Header from "./header";
+
+const BlogPostPage = () => {
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default BlogPostPage;
+
+// components/team-page.tsx
+import React from "react";
+import Header from "./header";
+
+const TeamPage = () => {
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default TeamPage;
+
+// components/resources-page.tsx
+import React from "react";
+import Header from "./header";
+
+const ResourcesPage = () => {
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default ResourcesPage;
+
+// components/endpoints-page.tsx
+import React from "react";
+import Header from "./header";
+
+const EndpointsPage = () => {
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default EndpointsPage;
+
+// components/endpoint-detail-page.tsx
+import React from "react";
+import Header from "./header";
+
+const EndpointDetailPage = () => {
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default EndpointDetailPage;
+
+// components/networks-page.tsx
+import React from "react";
+import Header from "./header";
+
+const NetworksPage = () => {
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default NetworksPage;
+
+// components/network-detail-page.tsx
+import React from "react";
+import Header from "./header";
+
+const NetworkDetailPage = ({ network }) => {
+  return (
+    <div>
+      <Header />
+      <div className="space-y-3">
+        <div className="flex justify-between">
+          <span className="text-gray-400">Network ID:</span>
+          <span className="text-white">{network.id}</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-gray-400">Native Token:</span>
+          <span className="text-white">{network.nativeToken}</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-gray-400">Type:</span>
+          <span className="text-white">{network.type}</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-gray-400">Environment:</span>
+          <span className="text-white">{network.isTestnet ? "Testnet" : "Mainnet"}</span>
+        </div>
+      </div>
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default NetworkDetailPage;
+
+// components/community-page.tsx
+import React from "react";
+import Header from "./header";
+
+const CommunityPage = () => {
+  const parseIRCMessage = (line) => {
+    if (line.includes(" 001 ") || line.includes(" 002 ") || line.includes(" 003 ") || line.includes(" 004 ")) {
+      // Handle welcome message
+    }
+  };
+
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default CommunityPage;
+
+// components/live-requests-map.tsx
+import React from "react";
+import { GeographicDistribution } from "../lib/endpoints-data";
+
+const LiveRequestsMap = () => {
+  return (
+    <div>
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default LiveRequestsMap;
+
+// lib/markdown.ts
+const markdownToHtml = (markdown) => {
+  let html = markdown;
+
+  // Links
+  html = html.replace(
+    /\[([^\]]+)\]$$([^)]+)$$/g,
+    '<a href="$2" class="underline hover:no-underline" style="color: #09fcf5" target="_blank" rel="noopener noreferrer">$1</a>',
+  );
+
+  return html;
+};
+
+export default markdownToHtml;
+
+// landing-page.tsx
+import React from "react";
+import Header from "./components/header";
+import { getAllNetworks } from "@/lib/networks-data";
+
+const LandingPage = () => {
+  const networks = getAllNetworks().map((n) => ({
+    name: n.name,
+    description: n.description,
+    type: n.type,
+    isTestnet: n.isTestnet,
+    estimatedAPY: `${n.stakingMetrics.estimatedAPY}%`,
+    currentPrice: n.priceData ? `$${n.priceData.current.toFixed(2)}` : "$0.00",
+    priceChange: n.priceData ? n.priceData.changePercent : "0%",
+    priceData: [],
+    marketCap: n.priceData ? `$${n.priceData.marketCap.toLocaleString()}` : "N/A",
+    totalStaked: `${n.stakingMetrics.totalStakedPercent}%`,
+    nodeUptime: `${n.metrics.uptime}%`,
+    cpuUsage: `${n.metrics.cpuUsage}%`,
+    memoryUsage: `${n.metrics.memoryUsage}%`,
+  }));
+
+  return (
+    <div>
+      <Header />
+      {/* Main content here */}
+    </div>
+  );
+};
+
+export default LandingPage;
